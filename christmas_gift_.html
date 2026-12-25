@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December — A Small Gift</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --cozy-bg-1: #070b0e;
+      --cozy-bg-2: #0d161b;
+      --cozy-bg-3: #132226;
+      --chaos-bg-1: #070405;
+      --chaos-bg-2: #160608;
+      --chaos-bg-3: #24080b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cozy Theme Background — Deep Pine Night */
+    body.theme-cozy {
+      background: radial-gradient(circle at 50% 0%, var(--cozy-bg-3) 0%, var(--cozy-bg-2) 48%, var(--cozy-bg-1) 100%);
+      color: #f4f4f5;
+      transition: background 0.6s ease;
+    }
+
+    /* Chaos Theme Background — Stark Obsidian Crimson */
+    body.theme-chaos {
+      background: radial-gradient(circle at 50% 15%, var(--chaos-bg-3) 0%, var(--chaos-bg-2) 48%, var(--chaos-bg-1) 100%);
+      color: #fafafa;
+    }
+
+    /* Subtle Film Grain Texture for Handcrafted Feel */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    /* Typography Helpers */
+    .font-serif-elegant {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Refined Editorial Glass Card */
+    .cozy-card {
+      background: rgba(15, 23, 28, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Refined Brutalist Chaos Card */
+    .chaos-card {
+      background: rgba(12, 6, 7, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      box-shadow:
+        0 0 60px rgba(185, 28, 28, 0.22),
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(239, 68, 68, 0.18);
+    }
+
+    /* Tree Ornament Twinkle */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .ornament-1 { animation: twinkle 2.4s infinite ease-in-out; transform-origin: center; }
+    .ornament-2 { animation: twinkle 3.1s infinite ease-in-out 0.6s; transform-origin: center; }
+    .ornament-3 { animation: twinkle 2.7s infinite ease-in-out 1.2s; transform-origin: center; }
+
+    /* Subtle CTA Lift */
+    .btn-cozy-cta {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-cozy-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(253, 230, 138, 0.16);
+    }
+    .btn-cozy-cta:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Violent Screen Shake */
+    @keyframes violentShake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-10px, -7px) rotate(-1.2deg); }
+      20% { transform: translate(10px, 5px) rotate(1.2deg); }
+      30% { transform: translate(-12px, 7px) rotate(-1.6deg); }
+      40% { transform: translate(9px, -8px) rotate(1.4deg); }
+      50% { transform: translate(-7px, 8px) rotate(-1deg); }
+      60% { transform: translate(10px, -5px) rotate(1deg); }
+      70% { transform: translate(-8px, -3px) rotate(-0.8deg); }
+      80% { transform: translate(6px, 6px) rotate(0.6deg); }
+      90% { transform: translate(-4px, -3px) rotate(-0.4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .shake-violent {
+      animation: violentShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Mini Screen Shake for Verdict Clicks */
+    @keyframes miniShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+    .shake-mini {
+      animation: miniShake 0.25s ease-in-out both;
+    }
+
+    /* Subtle Glitch Text Effect */
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+      text-shadow: 1.5px 0 rgba(239, 68, 68, 0.85), -1.5px 0 rgba(56, 189, 248, 0.55);
+      animation: glitchJitter 2.6s infinite linear alternate-reverse;
+    }
+    @keyframes glitchJitter {
+      0%, 90%, 100% {
+        transform: translate(0);
+        text-shadow: 1.5px 0 rgba(239, 68, 68, 0.85), -1.5px 0 rgba(56, 189, 248, 0.55);
+      }
+      92% {
+        transform: translate(-2px, 1px) skewX(-3deg);
+        text-shadow: 3px 0 rgba(239, 68, 68, 0.9), -3px 0 rgba(56, 189, 248, 0.7);
+      }
+      95% {
+        transform: translate(2px, -1px) skewX(3deg);
+        text-shadow: -2px 0 rgba(239, 68, 68, 0.9), 2px 0 rgba(250, 204, 21, 0.7);
+      }
+      98% {
+        transform: translate(-1px, 0);
+      }
+    }
+
+    /* CRT Scanlines Overlay (Phase 3) */
+    .crt-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    body.theme-chaos .crt-overlay {
+      opacity: 1;
+    }
+
+    /* Ambient Red Vignette (Phase 3) */
+    @keyframes sirenFlash {
+      0%, 100% { box-shadow: inset 0 0 90px rgba(185, 28, 28, 0.38); }
+      50% { box-shadow: inset 0 0 120px rgba(127, 29, 29, 0.12); }
+    }
+    .siren-vignette {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    body.theme-chaos .siren-vignette {
+      opacity: 1;
+      animation: sirenFlash 1.6s infinite ease-in-out;
+    }
+
+    /* Particle Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Runaway Button Smooth Dodge */
+    .runaway-floating {
+      position: fixed !important;
+      z-index: 45;
+      transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1), top 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Volume Locked Toast Slide-In */
+    @keyframes toastSlideIn {
+      0% { transform: translateX(120%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: toastSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="theme-cozy relative flex flex-col items-center justify-center min-h-screen px-4 py-10 selection:bg-amber-200/20">
+
+  <!-- Animated Background Canvas (Soft Snow Bokeh -> Red Static Sparks) -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="grain-overlay"></div>
+
+  <!-- Chaos Visual Overlays -->
+  <div class="siren-vignette"></div>
+  <div class="crt-overlay"></div>
+
+  <!-- Fake "VOLUME LOCKED AT 100%" System Toast -->
+  <div
+    id="volumeToast"
+    class="hidden fixed top-16 right-4 z-50 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-red-950/95 border border-red-500/60 text-red-100 font-mono-code text-xs font-semibold shadow-2xl backdrop-blur-md"
+  >
+    <svg class="w-4 h-4 text-red-400 animate-pulse shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+    </svg>
+    <span>VOLUME LOCKED AT 100%</span>
+  </div>
+
+  <!-- Top-Right Sound Mute/Unmute Toggle -->
+  <button
+    id="muteBtn"
+    type="button"
+    aria-label="Toggle Audio"
+    class="hidden fixed top-4 right-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950/75 hover:bg-zinc-900 border border-white/15 text-xs font-mono-code text-zinc-200 backdrop-blur-md transition active:scale-95 cursor-pointer"
+  >
+    <svg id="muteIconOn" class="w-3.5 h-3.5 text-zinc-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" />
+    </svg>
+    <svg id="muteIconOff" class="hidden w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+    </svg>
+    <span id="muteLabel">Audio On</span>
+  </button>
+
+  <!-- Main Content Wrapper -->
+  <main id="mainWrapper" class="relative z-30 w-full max-w-md mx-auto">
+
+    <!-- =========================================================
+         PHASE 1 & 2: COZY EDITORIAL BAIT + FAKE LOADING
+    ========================================================== -->
+    <section
+      id="cozyCard"
+      class="cozy-card rounded-2xl p-7 sm:p-10 text-center transition-all duration-500"
+    >
+      <!-- Minimalist Date Eyebrow -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-code uppercase tracking-[0.18em] text-emerald-200/80 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300/90"></span>
+        <span>December 25 · 2026</span>
+      </div>
+
+      <!-- Handcrafted Inline SVG Christmas Tree -->
+      <div class="flex justify-center mb-6" aria-hidden="true">
+        <svg class="w-28 h-32 drop-shadow-[0_10px_25px_rgba(16,185,129,0.18)]" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Subtle Star Glow -->
+          <circle cx="60" cy="15" r="11" fill="#FDE68A" fill-opacity="0.14" />
+          <!-- Top Star -->
+          <path d="M60 6L62.2 12.2L68.6 12.6L63.6 16.5L65.2 22.8L60 19.2L54.8 22.8L56.4 16.5L51.4 12.6L57.8 12.2L60 6Z" fill="#FDE68A" />
+          <!-- Tree Tiers (Layered Deep Pine) -->
+          <path d="M60 22L36 56H84L60 22Z" fill="#14532D" stroke="#22C55E" stroke-opacity="0.22" stroke-width="1" />
+          <path d="M60 44L27 84H93L60 44Z" fill="#114626" stroke="#22C55E" stroke-opacity="0.2" stroke-width="1" />
+          <path d="M60 68L18 114H102L60 68Z" fill="#0D381E" stroke="#22C55E" stroke-opacity="0.18" stroke-width="1" />
+          <!-- Trunk -->
+          <rect x="53" y="114" width="14" height="16" rx="2" fill="#452719" />
+          <!-- Ground Shadow -->
+          <ellipse cx="60" cy="132" rx="34" ry="3.5" fill="#000000" fill-opacity="0.4" />
+          <!-- Warm Minimalist Ornaments -->
+          <circle class="ornament-1" cx="54" cy="46" r="2.3" fill="#FDE68A" />
+          <circle class="ornament-2" cx="68" cy="52" r="2" fill="#FCA5A5" />
+          <circle class="ornament-3" cx="46" cy="74" r="2.4" fill="#FDE68A" />
+          <circle class="ornament-1" cx="63" cy="70" r="2.1" fill="#E2E8F0" />
+          <circle class="ornament-2" cx="76" cy="78" r="2.3" fill="#FDE68A" />
+          <circle class="ornament-3" cx="38" cy="102" r="2.5" fill="#FCA5A5" />
+          <circle class="ornament-1" cx="56" cy="96" r="2.2" fill="#FDE68A" />
+          <circle class="ornament-2" cx="72" cy="104" r="2.4" fill="#E2E8F0" />
+          <circle class="ornament-3" cx="84" cy="106" r="2" fill="#FDE68A" />
+        </svg>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="font-serif-elegant text-3xl sm:text-[2.15rem] font-medium tracking-tight text-stone-100 leading-tight mb-3">
+        A Little Something for December
+      </h1>
+
+      <!-- Subtle Hairline Divider -->
+      <div class="w-12 h-px bg-gradient-to-r from-transparent via-amber-200/40 to-transparent mx-auto my-5"></div>
+
+      <!-- Phase 1 Bait Message & CTA -->
+      <div id="baitContent">
+        <p class="text-sm sm:text-[15px] text-zinc-300/90 leading-relaxed font-normal mb-7">
+          Wishing you a quiet, warm end to the year — good mornings, decent coffee, and a break from all the noise. I put together a small Christmas note and audio gift for you below.
+          <span class="block mt-3 text-xs font-mono-code text-amber-200/85 tracking-wide">
+            Keep your volume up before opening.
+          </span>
+        </p>
+
+        <!-- Clean Primary Gift Button -->
+        <button
+          id="openGiftBtn"
+          type="button"
+          class="btn-cozy-cta w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-stone-100 hover:bg-white text-zinc-950 font-semibold text-sm sm:text-base tracking-tight cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-1-4H5l-1 4m8-4v14m0-14c0-2-1.5-4-3.5-4S5 6 5 8h7zm0 0c0-2 1.5-4 3.5-4S19 6 19 8h-7z" />
+          </svg>
+          <span>Open Your Gift</span>
+        </button>
+      </div>
+
+      <!-- Phase 2 Fake Loading Container (Hidden initially) -->
+      <div id="loadingContent" class="hidden py-3">
+        <div id="loadingStatus" class="text-sm font-medium text-zinc-200 mb-4 min-h-[1.75rem] transition-colors">
+          Unwrapping your gift...
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div
+            id="loadingBar"
+            class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-amber-200 transition-all duration-150 ease-out"
+          ></div>
+        </div>
+
+        <div id="loadingPercent" class="mt-2.5 text-xs font-mono-code text-zinc-400">
+          0%
+        </div>
+      </div>
+
+      <!-- Subtle Footer -->
+      <div class="mt-8 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono-code text-zinc-500">
+        <span>december 2026</span>
+        <span class="text-zinc-300 font-medium">made by raze.dev</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHASE 3: THE DARK-FUNNY CHAOS REVEAL
+    ========================================================== -->
+    <section
+      id="chaosCard"
+      class="hidden chaos-card rounded-2xl p-6 sm:p-8 text-center"
+    >
+      <!-- Top Alert Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/15 border border-red-500/40 text-[11px] font-mono-code text-red-300 uppercase tracking-widest mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+        <span>NAUGHTY LIST OVERFLOW // REPORT LEAKED</span>
+      </div>
+
+      <!-- Corrupted Red Christmas Tree -->
+      <div class="flex justify-center mb-3" aria-hidden="true">
+        <svg class="w-16 h-20 -rotate-3 drop-shadow-[0_0_16px_rgba(239,68,68,0.45)]" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 6L62.2 12.2L68.6 12.6L63.6 16.5L65.2 22.8L60 19.2L54.8 22.8L56.4 16.5L51.4 12.6L57.8 12.2L60 6Z" fill="#EF4444" />
+          <path d="M60 22L36 56H84L60 22Z" fill="#2A0A0D" stroke="#EF4444" stroke-opacity="0.6" stroke-width="1.2" />
+          <path d="M60 44L27 84H93L60 44Z" fill="#22070A" stroke="#EF4444" stroke-opacity="0.5" stroke-width="1.2" />
+          <path d="M60 68L18 114H102L60 68Z" fill="#1A0507" stroke="#EF4444" stroke-opacity="0.45" stroke-width="1.2" />
+          <rect x="53" y="114" width="14" height="16" rx="2" fill="#3F1518" />
+          <circle class="ornament-1" cx="50" cy="74" r="2.5" fill="#EF4444" />
+          <circle class="ornament-2" cx="72" cy="82" r="2.5" fill="#EF4444" />
+          <circle class="ornament-3" cx="60" cy="100" r="2.5" fill="#F87171" />
+        </svg>
+      </div>
+
+      <!-- Glitching Header -->
+      <h1 class="glitch-text text-2xl sm:text-3xl font-bold tracking-tight text-white uppercase leading-tight mb-2">
+        Merry Christmas, You Menace
+      </h1>
+
+      <!-- Subtext -->
+      <p class="text-xs sm:text-sm text-zinc-400 mb-5">
+        Hope your volume was up. Santa just published your 2026 audit:
+      </p>
+
+      <!-- Fake Live "Exposed" Status Box -->
+      <div class="rounded-xl bg-black/80 border border-white/10 p-3.5 mb-4 text-left font-mono-code text-[11px] leading-relaxed">
+        <div class="flex items-center justify-between text-[10px] text-zinc-500 uppercase tracking-wider border-b border-white/10 pb-2 mb-2">
+          <span>sys://live_audit_feed</span>
+          <span class="text-red-400 font-semibold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+            REC
+          </span>
+        </div>
+        <div id="exposedLogs" class="space-y-1.5 text-zinc-300 min-h-[76px]"></div>
+      </div>
+
+      <!-- Emotional Damage Meter -->
+      <div class="mb-4 text-left">
+        <div class="flex items-center justify-between text-[11px] font-mono-code mb-1.5">
+          <span class="text-zinc-400 uppercase tracking-wider">Emotional Damage</span>
+          <span id="damageValue" class="text-red-400 font-semibold">100%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-zinc-900 border border-white/10 overflow-hidden">
+          <div
+            id="damageBar"
+            class="h-full w-[15%] bg-gradient-to-r from-amber-500 via-red-500 to-rose-600 transition-all duration-300"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Dark Fortune / Roast Box -->
+      <div
+        id="roastBox"
+        class="relative rounded-xl bg-zinc-950/90 border border-red-500/35 p-4 sm:p-5 mb-5 text-left"
+      >
+        <div class="flex items-center justify-between text-[10px] font-mono-code text-red-400/80 uppercase tracking-wider mb-2">
+          <span>SANTA_VERDICT.LOG</span>
+          <span id="roastCounter">#1 / 18</span>
+        </div>
+        <p id="roastText" class="text-sm sm:text-[15px] font-normal text-zinc-100 leading-relaxed">
+          Santa saw your 3 AM chats and your search history. He isn't bringing gifts, he's bringing a priest.
+        </p>
+      </div>
+
+      <!-- Interactive Troll Buttons -->
+      <div class="flex flex-col gap-2.5">
+        <!-- 1. Roast Me Again -->
+        <button
+          id="nextRoastBtn"
+          type="button"
+          class="w-full py-3 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm tracking-tight transition active:scale-[0.98] cursor-pointer"
+        >
+          Roast Me Again
+        </button>
+
+        <!-- 2. Runaway Gift Button -->
+        <div id="runawayPlaceholder" class="w-full min-h-[46px] flex items-center justify-center">
+          <button
+            id="runawayBtn"
+            type="button"
+            class="w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm tracking-tight cursor-pointer select-none"
+          >
+            Claim Real Gift (Rs. 5,000 UPI)
+          </button>
+        </div>
+
+        <!-- 3. Panic: Delete My History -->
+        <button
+          id="panicBtn"
+          type="button"
+          class="w-full py-3 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-mono-code font-medium text-xs uppercase tracking-wider border border-white/15 transition active:scale-[0.98] cursor-pointer"
+        >
+          Emergency: Wipe My History
+        </button>
+      </div>
+
+      <!-- Creator Credit + Discreet Reset -->
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono-code">
+        <span class="text-zinc-300 font-medium">
+          made by raze.dev
+        </span>
+        <button
+          id="resetBtn"
+          type="button"
+          class="text-zinc-500 hover:text-zinc-200 underline underline-offset-4 transition cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FAKE PANIC HACKER TERMINAL OVERLAY
+  ========================================================== -->
+  <div
+    id="panicModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md rounded-xl bg-[#0a0a0a] border border-zinc-700/80 shadow-2xl overflow-hidden">
+      <!-- Terminal Header -->
+      <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500/90"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/90"></span>
+          <span class="ml-2 text-[11px] font-mono-code text-zinc-400">raze-wipe — bash</span>
+        </div>
+        <span class="text-[10px] font-mono-code text-emerald-400 uppercase tracking-wider">active</span>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="p-5 font-mono-code text-left">
+        <p id="terminalHeadline" class="text-xs font-semibold text-emerald-400 mb-3">
+          INITIATING EMERGENCY HISTORY WIPE...
+        </p>
+
+        <!-- Scrolling Fake Log Lines -->
+        <div
+          id="terminalLogs"
+          class="h-36 overflow-y-auto rounded-lg bg-black border border-zinc-800 p-3 text-[11px] text-zinc-300 space-y-1.5 mb-4"
+        ></div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-zinc-900 overflow-hidden mb-2 border border-zinc-800">
+          <div
+            id="panicBar"
+            class="h-full w-0 bg-emerald-500 transition-all duration-100"
+          ></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-zinc-500 mb-4">
+          <span id="panicStatusText">Connecting to ISP...</span>
+          <span id="panicPercent">0%</span>
+        </div>
+
+        <!-- Failure Reveal (Hidden until end) -->
+        <div id="panicJokeBox" class="hidden text-center pt-3 border-t border-zinc-800">
+          <p class="text-xs font-mono-code text-red-400 mb-4 leading-relaxed">
+            ACCESS DENIED: File size too large (69 TB of cringe). Sending backup to Mom instead.
+          </p>
+          <button
+            id="closePanicBtn"
+            type="button"
+            class="w-full py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-sans font-semibold text-sm transition active:scale-[0.98] cursor-pointer"
+          >
+            Accept My Fate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & PROCEDURAL WEB AUDIO ENGINE
+  ========================================================== -->
+  <script>
+    (() => {
+      // -------------------------------------------------------
+      // 1. DARK-FUNNY ROASTS, EXPOSED LOGS & TAUNTS DATA
+      // -------------------------------------------------------
+      const ROASTS = [
+        "Santa saw your 3 AM chats and your search history. He isn't bringing gifts, he's bringing a priest.",
+        "You didn't even make the Naughty List this year. Santa forwarded your file straight to the FBI and a therapist.",
+        "Your 2026 New Year's resolutions died on January 2nd at 11:14 AM. Rest in peace.",
+        "Your sleep schedule is such a crime scene that Santa couldn't wait for you to fall asleep — he just skipped your house on purpose.",
+        "If your group chat ever gets leaked, you're not getting coal — you're getting 15 to life without parole.",
+        "Coal is too expensive in 2026, so Santa is gifting you the exact same thing you got last year: pure emotional damage.",
+        "Santa checked your bank account and felt so bad he almost left a Rs. 10 note, then remembered your terrible decisions.",
+        "You have trust issues from people you met online, yet you still clicked 'Open Your Gift' at full volume. Incredible.",
+        "Your biggest achievement this year was surviving on caffeine, delusion, and 'it is what it is.'",
+        "Santa's elves spent 4 hours trying to find one good decision you made in 2026 and eventually went on strike.",
+        "Merry Christmas. May your 2027 be less chaotic than your situationship history.",
+        "Santa was going to get you a new personality, but even the North Pole has supply chain limits.",
+        "You really thought someone was giving you a heartfelt Christmas gift? Check your screen time and go outside.",
+        "Your aura dropped so hard this year that even your own shadow tried to unfollow you.",
+        "Santa tried to calculate your 2026 rizz and the North Pole supercomputer caught fire.",
+        "Plot twist: The real Christmas miracle is that your friends still tolerate you after this year.",
+        "You're the reason Santa locks the sleigh doors when flying over your neighborhood.",
+        "Congratulations. You unlocked the rarest Christmas gift of all: a reality check."
+      ];
+
+      const EXPOSED_STATUS_LINES = [
+        "[OK] Front Camera Activated... Error: Severe aura loss detected.",
+        "[OK] Scanning Browser History... Even Santa needs therapy now.",
+        "[OK] Exporting Incognito Logs to Family Group... 98%",
+        "[OK] Checking 2026 Rizz Balance... Rs. 0.00 (404 Not Found)"
+      ];
+
+      const RUNAWAY_TAUNTS = [
+        "Too slow",
+        "Skill issue",
+        "You really thought",
+        "Santa is broke too",
+        "Keep trying",
+        "Your wallet is crying",
+        "Almost (not really)",
+        "Nice try"
+      ];
+
+      const TERMINAL_LINES = [
+        "$ connecting to isp...",
+        "$ wiping chrome cache & cookies...",
+        "$ deleting 3:00 AM voice notes...",
+        "$ bribing agent with Rs. 50...",
+        "$ attempting to erase cringe archive...",
+        "ERR: archive size = 69 TB (OVERFLOW)",
+        "$ rerouting backup to Mom_WhatsApp..."
+      ];
+
+      // -------------------------------------------------------
+      // 2. DOM REFERENCES
+      // -------------------------------------------------------
+      const body = document.body;
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      const mainWrapper = document.getElementById('mainWrapper');
+
+      const cozyCard = document.getElementById('cozyCard');
+      const baitContent = document.getElementById('baitContent');
+      const loadingContent = document.getElementById('loadingContent');
+      const loadingStatus = document.getElementById('loadingStatus');
+      const loadingBar = document.getElementById('loadingBar');
+      const loadingPercent = document.getElementById('loadingPercent');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+
+      const chaosCard = document.getElementById('chaosCard');
+      const volumeToast = document.getElementById('volumeToast');
+      const exposedLogs = document.getElementById('exposedLogs');
+      const damageBar = document.getElementById('damageBar');
+      const damageValue = document.getElementById('damageValue');
+      const roastBox = document.getElementById('roastBox');
+      const roastText = document.getElementById('roastText');
+      const roastCounter = document.getElementById('roastCounter');
+      const nextRoastBtn = document.getElementById('nextRoastBtn');
+      const runawayBtn = document.getElementById('runawayBtn');
+      const runawayPlaceholder = document.getElementById('runawayPlaceholder');
+      const panicBtn = document.getElementById('panicBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const muteBtn = document.getElementById('muteBtn');
+      const muteIconOn = document.getElementById('muteIconOn');
+      const muteIconOff = document.getElementById('muteIconOff');
+      const muteLabel = document.getElementById('muteLabel');
+
+      const panicModal = document.getElementById('panicModal');
+      const terminalHeadline = document.getElementById('terminalHeadline');
+      const terminalLogs = document.getElementById('terminalLogs');
+      const panicBar = document.getElementById('panicBar');
+      const panicStatusText = document.getElementById('panicStatusText');
+      const panicPercent = document.getElementById('panicPercent');
+      const panicJokeBox = document.getElementById('panicJokeBox');
+      const closePanicBtn = document.getElementById('closePanicBtn');
+
+      // -------------------------------------------------------
+      // 3. STATE
+      // -------------------------------------------------------
+      let currentPhase = 'cozy'; // 'cozy' | 'loading' | 'chaos'
+      let currentRoastIndex = 0;
+      let runawayCount = 0;
+      let emotionalDamage = 100;
+      let loadingTimer = null;
+      let panicTimer = null;
+      let musicBoxInterval = null;
+      let discordPingInterval = null;
+      let exposedTimeouts = [];
+      let isMuted = false;
+
+      // -------------------------------------------------------
+      // 4. PROCEDURAL WEB AUDIO API ENGINE (Zero external files)
+      // -------------------------------------------------------
+      let audioCtx = null;
+      let masterGain = null;
+
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = isMuted ? 0 : 0.85;
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          muteBtn.classList.remove('hidden');
+        } catch (err) {
+          console.warn('Web Audio unavailable:', err);
+        }
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.85, audioCtx.currentTime, 0.03);
+        }
+        muteIconOn.classList.toggle('hidden', isMuted);
+        muteIconOff.classList.toggle('hidden', !isMuted);
+        muteLabel.textContent = isMuted ? 'Muted' : 'Audio On';
+      }
+
+      // Cute winter sparkle chime (Phase 2 start)
+      function playSparkleChime(freq = 880) {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        [freq, freq * 1.25, freq * 1.5].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.48);
+        });
+      }
+
+      // Dramatic Vine Boom Bass Drop
+      function playVineBoom() {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+
+        gain.gain.setValueAtTime(0.95, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.68);
+      }
+
+      // Distorted Emergency Siren Burst
+      function playAlarmBurst() {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.linearRampToValueAtTime(980, now + 0.16);
+        osc.frequency.linearRampToValueAtTime(520, now + 0.34);
+        osc.frequency.linearRampToValueAtTime(960, now + 0.5);
+
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.56);
+      }
+
+      // Comedic Sad Trombone / Fail Sound (Runaway Button)
+      function playSadTrombone() {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        const notes = [311.13, 293.66, 277.18, 261.63]; // Eb4 -> D4 -> Db4 -> C4
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          const start = now + i * 0.12;
+          const dur = i === notes.length - 1 ? 0.28 : 0.11;
+          osc.frequency.setValueAtTime(freq, start);
+          if (i === notes.length - 1) {
+            osc.frequency.linearRampToValueAtTime(freq * 0.92, start + dur);
+          }
+          gain.gain.setValueAtTime(0.11, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        });
+      }
+
+      // Fake Discord Notification Ping (To Confuse the Victim)
+      function playDiscordPing() {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        // Classic two-tone quick woody/sine pop
+        const tones = [
+          { f: 784, t: 0, d: 0.08 },
+          { f: 1046.5, t: 0.075, d: 0.14 }
+        ];
+        tones.forEach(({ f, t, d }) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + t);
+          gain.gain.setValueAtTime(0.22, now + t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + t + d);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now + t);
+          osc.stop(now + t + d + 0.02);
+        });
+      }
+
+      // Creepy Detuned Music Box Loop (Phase 3)
+      function startCreepyMusicBox() {
+        stopCreepyMusicBox();
+        // Creepy minor-key Jingle Bells / music box notes (Hz)
+        const notes = [329.63, 329.63, 329.63, 0, 311.13, 329.63, 392.0, 261.63, 293.66, 311.13, 0, 246.94];
+        let step = 0;
+
+        musicBoxInterval = setInterval(() => {
+          if (!audioCtx || isMuted || currentPhase !== 'chaos') return;
+          const freq = notes[step % notes.length];
+          step++;
+          if (!freq) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          // Slightly detuned for eerie horror-comedy vibe
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * (0.992 + Math.random() * 0.016), now);
+
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 0.58);
+        }, 420);
+      }
+
+      function stopCreepyMusicBox() {
+        if (musicBoxInterval) {
+          clearInterval(musicBoxInterval);
+          musicBoxInterval = null;
+        }
+        if (discordPingInterval) {
+          clearInterval(discordPingInterval);
+          discordPingInterval = null;
+        }
+      }
+
+      // Quick Terminal Beep
+      function playTerminalBeep(pitch = 950) {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(pitch, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      // Playful Dodge Boing
+      function playDodgeSound() {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.12);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      // -------------------------------------------------------
+      // 5. ANIMATED CANVAS PARTICLES (Clean Snow Dots -> Red Sparks)
+      // -------------------------------------------------------
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createParticles(mode = 'cozy') {
+        const count = window.innerWidth < 640 ? 35 : 60;
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: mode === 'chaos' ? 1.2 + Math.random() * 2.2 : 1 + Math.random() * 2.4,
+            speedY: mode === 'chaos' ? -(0.8 + Math.random() * 2.2) : 0.35 + Math.random() * 0.9,
+            speedX: (Math.random() - 0.5) * (mode === 'chaos' ? 1.1 : 0.4),
+            opacity: mode === 'chaos' ? 0.2 + Math.random() * 0.5 : 0.15 + Math.random() * 0.45,
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.wobble += 0.015;
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.wobble) * 0.25;
+
+          if (currentPhase === 'chaos') {
+            if (p.y < -10) {
+              p.y = canvas.height + 10;
+              p.x = Math.random() * canvas.width;
+            }
+          } else {
+            if (p.y > canvas.height + 10) {
+              p.y = -10;
+              p.x = Math.random() * canvas.width;
+            }
+          }
+          if (p.x > canvas.width + 10) p.x = -10;
+          if (p.x < -10) p.x = canvas.width + 10;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = currentPhase === 'chaos'
+            ? `rgba(239, 68, 68, ${p.opacity})`
+            : `rgba(226, 232, 240, ${p.opacity})`;
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      // -------------------------------------------------------
+      // 6. PHASE TRANSITIONS
+      // -------------------------------------------------------
+      function startFakeLoading() {
+        initAudio();
+        currentPhase = 'loading';
+        baitContent.classList.add('hidden');
+        loadingContent.classList.remove('hidden');
+        playSparkleChime(660);
+
+        let progress = 0;
+        let triggered88 = false;
+
+        loadingTimer = setInterval(() => {
+          if (!triggered88) {
+            progress += Math.floor(Math.random() * 4) + 2;
+            if (progress >= 88) {
+              progress = 88;
+              triggered88 = true;
+              loadingBar.style.width = '88%';
+              loadingPercent.textContent = '88%';
+              loadingStatus.textContent = "Calculating your 2026 karma...";
+
+              // Dramatic freeze at 88%, then violent glitch to 99%
+              clearInterval(loadingTimer);
+              setTimeout(() => {
+                loadingBar.style.width = '99%';
+                loadingPercent.textContent = '99%';
+                loadingStatus.textContent = "CRITICAL ERROR: NAUGHTY LIST OVERFLOW. FBI & MOM NOTIFIED.";
+                loadingStatus.className = 'text-xs font-mono-code font-semibold text-red-400 mb-4 min-h-[2rem] animate-pulse';
+                loadingBar.className = 'h-full rounded-full bg-red-600 transition-all duration-100';
+                playAlarmBurst();
+                playVineBoom();
+                triggerShake(cozyCard, 'shake-violent');
+
+                setTimeout(enterChaosPhase, 1050);
+              }, 650);
+              return;
+            }
+          }
+
+          loadingBar.style.width = `${progress}%`;
+          loadingPercent.textContent = `${progress}%`;
+
+          if (progress <= 35) {
+            loadingStatus.textContent = "Unwrapping your gift...";
+          } else if (progress <= 65) {
+            loadingStatus.textContent = "Checking Santa's Nice List...";
+          } else {
+            loadingStatus.textContent = "Calculating your 2026 karma...";
+          }
+        }, 115);
+      }
+
+      function runExposedFeed() {
+        exposedTimeouts.forEach((t) => clearTimeout(t));
+        exposedTimeouts = [];
+        exposedLogs.innerHTML = '';
+
+        EXPOSED_STATUS_LINES.forEach((line, idx) => {
+          const t = setTimeout(() => {
+            const p = document.createElement('p');
+            p.textContent = line;
+            if (idx === 1 || idx === 2) p.className = 'text-amber-300';
+            if (idx === 3) p.className = 'text-red-400 font-semibold';
+            exposedLogs.appendChild(p);
+            playTerminalBeep(820 + idx * 90);
+          }, 400 + idx * 650);
+          exposedTimeouts.push(t);
+        });
+      }
+
+      function updateDamageMeter() {
+        const cappedWidth = Math.min(100, Math.round((emotionalDamage / 999) * 100));
+        damageBar.style.width = `${Math.max(12, cappedWidth)}%`;
+        damageValue.textContent = emotionalDamage >= 999 ? `${emotionalDamage}% (MAXED)` : `${emotionalDamage}%`;
+      }
+
+      function enterChaosPhase() {
+        currentPhase = 'chaos';
+        document.title = "SYSTEM ALERT // MERRY CHRISTMAS";
+
+      }
+
+      function enterChaosPhase() {
+        currentPhase = 'chaos';
+        document.title = "MERRY CHRISTMAS, YOU MENACE 😈";
+
+        // Switch theme & particles
+        body.classList.remove('theme-cozy');
+        body.classList.add('theme-chaos');
+        createParticles('chaos');
+
+        // Swap cards
+        cozyCard.classList.add('hidden');
+        chaosCard.classList.remove('hidden');
+
+        // Slide in fake "VOLUME LOCKED AT 100%" toast
+        volumeToast.classList.remove('hidden', 'toast-enter');
+        void volumeToast.offsetWidth;
+        volumeToast.classList.add('toast-enter');
+
+        // Violent screen shake + dramatic audio
+        triggerShake(mainWrapper, 'shake-violent');
+        playVineBoom();
+        setTimeout(playAlarmBurst, 200);
+        setTimeout(startCreepyMusicBox, 750);
+
+        // Random fake Discord pings every 11-16 seconds to confuse the victim
+        discordPingInterval = setInterval(() => {
+          if (currentPhase === 'chaos' && Math.random() > 0.35) {
+            playDiscordPing();
+          }
+        }, 12000);
+
+        // Start live exposed logs & first roast
+        runExposedFeed();
+        emotionalDamage = 100;
+        updateDamageMeter();
+        currentRoastIndex = 0;
+        renderRoast();
+      }
+
+      function triggerShake(el, className) {
+        el.classList.remove('shake-violent', 'shake-mini');
+        void el.offsetWidth; // Force reflow
+        el.classList.add(className);
+      }
+
+      function renderRoast() {
+        roastText.textContent = ROASTS[currentRoastIndex];
+        roastCounter.textContent = `#${currentRoastIndex + 1} / ${ROASTS.length}`;
+      }
+
+      // -------------------------------------------------------
+      // 7. INTERACTIVE TROLL FEATURES
+      // -------------------------------------------------------
+      // Cycle Dark Verdicts + Fill Emotional Damage Meter
+      nextRoastBtn.addEventListener('click', () => {
+        currentRoastIndex = (currentRoastIndex + 1) % ROASTS.length;
+        emotionalDamage += Math.floor(Math.random() * 85) + 65;
+        renderRoast();
+        updateDamageMeter();
+        playVineBoom();
+        triggerShake(roastBox, 'shake-mini');
+      });
+
+      // Runaway Gift Button (Desktop Hover + Mobile Tap)
+      function dodgeRunawayButton(e) {
+        if (e && e.type === 'touchstart') {
+          e.preventDefault();
+        }
+        playSadTrombone();
+
+        const taunt = RUNAWAY_TAUNTS[runawayCount % RUNAWAY_TAUNTS.length];
+        runawayCount++;
+        runawayBtn.textContent = taunt;
+
+        // Switch to fixed positioning within safe viewport bounds
+        runawayBtn.classList.add('runaway-floating');
+        runawayBtn.style.width = 'auto';
+
+        const btnRect = runawayBtn.getBoundingClientRect();
+        const padding = 16;
+        const maxX = Math.max(padding, window.innerWidth - btnRect.width - padding);
+        const maxY = Math.max(padding, window.innerHeight - btnRect.height - padding);
+
+        const nextX = Math.floor(padding + Math.random() * Math.max(1, maxX - padding));
+        const nextY = Math.floor(padding + Math.random() * Math.max(1, maxY - padding));
+
+        runawayBtn.style.left = `${nextX}px`;
+        runawayBtn.style.top = `${nextY}px`;
+      }
+
+      runawayBtn.addEventListener('mouseenter', dodgeRunawayButton);
+      runawayBtn.addEventListener('touchstart', dodgeRunawayButton, { passive: false });
+      runawayBtn.addEventListener('click', dodgeRunawayButton);
+
+      // Fake Panic Hacker Terminal Overlay
+      panicBtn.addEventListener('click', () => {
+        playDiscordPing();
+        panicModal.classList.remove('hidden');
+        panicJokeBox.classList.add('hidden');
+        terminalLogs.innerHTML = '';
+        panicBar.style.width = '0%';
+        panicBar.className = 'h-full w-0 bg-emerald-500 transition-all duration-100';
+        panicPercent.textContent = '0%';
+        panicStatusText.textContent = 'Connecting to ISP...';
+        terminalHeadline.textContent = 'INITIATING EMERGENCY HISTORY WIPE...';
+        terminalHeadline.className = 'text-xs font-semibold text-emerald-400 mb-3';
+
+        let pct = 0;
+        let lineIdx = 0;
+
+        if (panicTimer) clearInterval(panicTimer);
+        panicTimer = setInterval(() => {
+          pct += Math.floor(Math.random() * 9) + 5;
+          if (pct >= 99) pct = 99;
+
+          panicBar.style.width = `${pct}%`;
+          panicPercent.textContent = `${pct}%`;
+          playTerminalBeep(700 + pct * 6);
+
+          if (lineIdx < TERMINAL_LINES.length && pct >= (lineIdx + 1) * 13) {
+            const p = document.createElement('p');
+            p.textContent = TERMINAL_LINES[lineIdx];
+            if (lineIdx >= 5) p.className = 'text-red-400 font-semibold';
+            terminalLogs.appendChild(p);
+            terminalLogs.scrollTop = terminalLogs.scrollHeight;
+            lineIdx++;
+          }
+
+          if (pct >= 99) {
+            clearInterval(panicTimer);
+            panicStatusText.textContent = 'CRITICAL FAILURE (69 TB OVERFLOW)';
+            panicBar.className = 'h-full w-[99%] bg-red-600';
+            terminalHeadline.textContent = 'WIPE FAILED — BACKUP SENT TO MOM';
+            terminalHeadline.className = 'text-xs font-semibold text-red-400 mb-3 animate-pulse';
+            setTimeout(() => {
+              playVineBoom();
+              playDiscordPing();
+              panicJokeBox.classList.remove('hidden');
+            }, 550);
+          }
+        }, 150);
+      });
+
+      closePanicBtn.addEventListener('click', () => {
+        if (panicTimer) clearInterval(panicTimer);
+        panicModal.classList.add('hidden');
+      });
+
+      // Reset Prank to Phase 1
+      resetBtn.addEventListener('click', () => {
+        stopCreepyMusicBox();
+        if (loadingTimer) clearInterval(loadingTimer);
+        if (panicTimer) clearInterval(panicTimer);
+        exposedTimeouts.forEach((t) => clearTimeout(t));
+        exposedTimeouts = [];
+
+        currentPhase = 'cozy';
+        document.title = "December — A Small Gift";
+
+        body.classList.remove('theme-chaos');
+        body.classList.add('theme-cozy');
+        createParticles('cozy');
+
+        // Hide toast & swap cards
+        volumeToast.classList.add('hidden');
+        chaosCard.classList.add('hidden');
+        cozyCard.classList.remove('hidden');
+        baitContent.classList.remove('hidden');
+        loadingContent.classList.add('hidden');
+
+        // Reset loading bar
+        loadingBar.style.width = '0%';
+        loadingBar.className = 'h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-amber-200 transition-all duration-150 ease-out';
+        loadingStatus.className = 'text-sm font-medium text-zinc-200 mb-4 min-h-[1.75rem] transition-colors';
+        loadingStatus.textContent = 'Unwrapping your gift...';
+        loadingPercent.textContent = '0%';
+
+        // Reset runaway button
+        runawayCount = 0;
+        runawayBtn.classList.remove('runaway-floating');
+        runawayBtn.style.left = '';
+        runawayBtn.style.top = '';
+        runawayBtn.style.width = '';
+        runawayBtn.textContent = 'Claim Real Gift (Rs. 5,000 UPI)';
+        runawayPlaceholder.appendChild(runawayBtn);
+
+        // Close panic modal if open
+        panicModal.classList.add('hidden');
+      });
+
+      // Wire up main CTA and Mute toggle
+      openGiftBtn.addEventListener('click', startFakeLoading);
+      muteBtn.addEventListener('click', toggleMute);
+
+      // -------------------------------------------------------
+      // 8. INIT ON LOAD
+      // -------------------------------------------------------
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        // Keep runaway button inside screen if resized
+        if (runawayBtn.classList.contains('runaway-floating')) {
+          dodgeRunawayButton();
+        }
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        createParticles('cozy');
+        animateParticles();
+      };
+    })();
+  </script>
+</body>
+</html>
